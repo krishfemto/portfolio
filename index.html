@@ -189,9 +189,9 @@ footer { border-top:1px solid var(--border); padding:14px 4%; text-align:center;
 
 /* ─── WARM BILINGUAL EDITORIAL REDESIGN ─── */
 :root {
---navy:#fbf9f5; --navy2:#f5f1eb; --blue:#486b84; --accent:#b4432d;
---text:#292622; --muted:#6f6962; --card:#fffdfa; --border:rgba(65,52,40,.16);
---fd:Arial,"Yu Gothic UI",Meiryo,sans-serif; --fb:Arial,"Yu Gothic UI",Meiryo,sans-serif; --max:1120px;
+  --navy:#fbf9f5; --navy2:#f5f1eb; --blue:#486b84; --accent:#b4432d;
+  --text:#292622; --muted:#6f6962; --card:#fffdfa; --border:rgba(65,52,40,.16);
+  --fd:Arial,"Yu Gothic UI",Meiryo,sans-serif; --fb:Arial,"Yu Gothic UI",Meiryo,sans-serif; --max:1120px;
 }
 html { scroll-padding-top:70px; }
 body { background:#fbf9f5; color:var(--text); font-family:var(--fb); }
@@ -289,40 +289,33 @@ section { padding:54px 5% 48px; scroll-margin-top:64px; }
 .ctlink.p { background:var(--accent); color:#fff; border-color:var(--accent); }
 footer { background:#fbf9f5; border-top:1px solid var(--border); color:#746d66; }
 @media(max-width:768px){
-nav { height:58px; }
-.hero-grid { grid-template-columns:1fr; }
-.hero-bg { background-image:linear-gradient(90deg,rgba(251,249,245,.94),rgba(251,249,245,.72)),url("./assets/fuji-sakura-bg.webp"); background-position:center,right center; }
-.proj-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.language-list { grid-template-columns:1fr; }
-.hcard { max-width:380px; display:block; }
-.credentials-row { grid-template-columns:1fr; gap:0; }
-.credentials-row > section + section { border-top:1px solid var(--border); }
-.skills-row,.cert-grid { grid-template-columns:1fr; }
-.nav-links { display:none; }
+  nav { height:58px; }
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-bg { background-image:linear-gradient(90deg,rgba(251,249,245,.94),rgba(251,249,245,.72)),url("./assets/fuji-sakura-bg.webp"); background-position:center,right center; }
+  .proj-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .language-list { grid-template-columns:1fr; }
+  .hcard { max-width:380px; display:block; }
+  .credentials-row { grid-template-columns:1fr; gap:0; }
+  .credentials-row > section + section { border-top:1px solid var(--border); }
+  .skills-row,.cert-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
 }
 @media(max-width:540px){ .proj-grid { grid-template-columns:1fr; } }
 @media(max-width:480px){ section { padding:40px 6% 36px; } .hero-stats { gap:12px; } }
 
-/* Keep only Krishna's photo in the hero */
-.hcard.photo-only { background:transparent; border:0; border-radius:0; padding:0; overflow:visible; box-shadow:none; }
-.hcard.photo-only::before { display:none; }
-.hcard.photo-only .hc-av-wrap { width:clamp(150px,20vw,230px); height:clamp(150px,20vw,230px); margin:0 auto; padding:6px; border-radius:50%; background:#fffdfa; border:1px solid var(--border); box-shadow:0 8px 24px rgba(53,43,32,.10); }
-.hcard.photo-only .hc-av-wrap::before,.hcard.photo-only .hc-av-wrap::after { display:none; }
-.hcard.photo-only .hc-av { width:100%; height:100%; border:0; border-radius:50%; object-fit:cover; object-position:top center; }
 
-/* Final refinements: standard fonts, small photo beside the name, compact languages */
+/* Feathered portrait beside the name; portrait height follows the two-line name. */
 :root { --fd:Arial,"Yu Gothic UI",Meiryo,sans-serif; --fb:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
-body { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
+body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .hero-grid { grid-template-columns:1fr; }
-.hero-heading-row { display:flex; align-items:center; justify-content:flex-start; gap:6px; width:max-content; max-width:100%; margin:0; }
-.hero-heading-row .hero-name { flex:0 1 auto; width:max-content; min-width:0; max-width:100%; margin:0; line-height:.98; font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
-.hcard.photo-only { display:block; flex:0 0 auto; width:auto; max-width:none; background:transparent; border:0; border-radius:0; padding:0; overflow:visible; box-shadow:none; }
-.hcard.photo-only .hc-av-wrap { width:78px; height:78px; margin:0; padding:5px; border-radius:50%; background:#fffdfa; border:1px solid var(--border); box-shadow:0 6px 18px rgba(53,43,32,.10); }
-.hcard.photo-only .hc-av-wrap::before,.hcard.photo-only .hc-av-wrap::after { display:none; }
-.hcard.photo-only .hc-av { width:100%; height:100%; border:0; border-radius:50%; object-fit:cover; object-position:top center; }
+.hero-heading-row { display:flex; align-items:stretch; justify-content:flex-start; gap:clamp(10px,1.8vw,20px); width:min(100%,940px); max-width:100%; margin:0; }
+.hero-heading-row .hero-name { flex:1 1 auto; min-width:0; max-width:100%; margin:0; line-height:.98; font-size:clamp(28px,4.4vw,52px); }
+.hero-photo { display:flex; flex:0 0 clamp(112px,14vw,160px); align-self:stretch; min-height:0; overflow:visible; }
+.hero-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 18%; -webkit-mask-image:radial-gradient(ellipse 76% 79% at 50% 45%,#000 52%,rgba(0,0,0,.9) 66%,rgba(0,0,0,.55) 82%,transparent 100%); mask-image:radial-gradient(ellipse 76% 79% at 50% 45%,#000 52%,rgba(0,0,0,.9) 66%,rgba(0,0,0,.55) 82%,transparent 100%); }
 .nav-links a small { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
-@media(max-width:768px){ .hero-heading-row { gap:5px; } .hcard.photo-only .hc-av-wrap { width:68px; height:68px; } }
-@media(max-width:520px){ .hero-heading-row { align-items:center; gap:4px; width:100%; } .hero-heading-row .hero-name { font-size:clamp(22px,7.2vw,30px); max-width:calc(100% - 68px); } .hcard.photo-only .hc-av-wrap { width:60px; height:60px; padding:2px; } }
+@media(max-width:768px){ .hero-heading-row { gap:10px; } .hero-heading-row .hero-name { font-size:clamp(24px,6.4vw,40px); } .hero-photo { flex-basis:clamp(80px,16vw,112px); } }
+@media(max-width:520px){ .hero-heading-row { width:100%; gap:8px; } .hero-heading-row .hero-name { font-size:clamp(18px,6vw,28px); } .hero-photo { flex-basis:clamp(62px,18vw,82px); } }
+@media(max-width:380px){ .hero-heading-row .hero-name { font-size:clamp(17px,5.6vw,21px); } .hero-photo { flex-basis:58px; } }
 
 /* Skills as readable comma-separated text; all English uses the same standard font. */
 body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
@@ -334,11 +327,13 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .language-card { margin-top:0; }
 @media(max-width:768px){ .hero-eyebrow { margin-bottom:0; } }
 
+
 /* Simple category lines and credential lists */
 .skills-row { display:block; }
 .skills-list { display:flex; flex-direction:column; gap:8px; }
 .skill-line { margin:0; padding:8px 0; border-bottom:1px solid var(--border); color:#5e5851; font-size:12px; line-height:1.7; }
-.skill-label { color:var(--text); font-weight:700; }
+.skill-label { display:block; color:var(--text); font-weight:700; margin-bottom:2px; }
+.skill-items { display:block; }
 .brand-inline { width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:2px; }
 .cert-grid { display:flex; flex-direction:column; gap:0; }
 .ccard { display:flex; align-items:center; gap:12px; padding:10px 0; background:transparent; border:0; border-bottom:1px solid var(--border); border-radius:0; box-shadow:none; }
@@ -349,20 +344,26 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .terraform-logo { width:54px; height:34px; }
 #languages { background:#f5f1eb; }
 .language-list { max-width:760px; display:flex; flex-direction:column; }
-.language-row { display:flex; justify-content:space-between; gap:18px; padding:13px 0; border-bottom:1px solid var(--border); color:var(--muted); }
-.language-row strong { color:var(--text); font-weight:700; }
+.language-row { display:flex; align-items:baseline; justify-content:space-between; gap:18px; padding:10px 0; border-bottom:1px solid var(--border); color:var(--muted); }
+.language-row strong { color:var(--text); font-size:12.5px; font-weight:700; }
+.language-row span { font-size:10px; }
 @media(max-width:520px){ .language-row { flex-direction:column; gap:3px; } .cicon { width:44px; min-width:44px; } }
+
 
 /* Final layout and offline-safe certification marks */
 .credentials-right { min-width:0; display:flex; flex-direction:column; }
 .credentials-right #languages { background:transparent; border-top:1px solid var(--border); padding:30px 5% 40px; }
 .credentials-right #languages .inner { max-width:none; }
-.hero-heading-row { gap:6px; width:max-content; max-width:100%; justify-content:flex-start; }
-.hero-heading-row .hero-name { flex:0 1 auto; width:max-content; max-width:100%; }
+.hero-heading-row { display:flex; align-items:stretch; gap:clamp(10px,1.8vw,20px); width:min(100%,940px); max-width:100%; justify-content:flex-start; }
+.hero-heading-row .hero-name { flex:1 1 auto; width:auto; min-width:0; max-width:100%; }
+.hero-photo { display:flex; flex:0 0 clamp(112px,14vw,160px); align-self:stretch; min-height:0; overflow:visible; }
+.hero-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 18%; -webkit-mask-image:radial-gradient(ellipse 76% 79% at 50% 45%,#000 52%,rgba(0,0,0,.9) 66%,rgba(0,0,0,.55) 82%,transparent 100%); mask-image:radial-gradient(ellipse 76% 79% at 50% 45%,#000 52%,rgba(0,0,0,.9) 66%,rgba(0,0,0,.55) 82%,transparent 100%); }
 .hcard.photo-only { position:static; }
 .cert-logo.aws-logo { width:44px; height:32px; }
 .cert-logo.terraform-logo { width:34px; height:34px; object-fit:contain; }
-@media(max-width:520px){ .hero-heading-row { width:100%; gap:4px; } .hero-heading-row .hero-name { max-width:calc(100% - 64px); } }
+@media(max-width:768px){ .hero-heading-row { gap:10px; } .hero-heading-row .hero-name { font-size:clamp(24px,6.4vw,40px); } .hero-photo { flex-basis:clamp(80px,16vw,112px); } }
+@media(max-width:520px){ .hero-heading-row { width:100%; gap:8px; } .hero-heading-row .hero-name { font-size:clamp(18px,6vw,28px); } .hero-photo { flex-basis:clamp(62px,18vw,82px); } }
+@media(max-width:380px){ .hero-heading-row .hero-name { font-size:clamp(17px,5.6vw,21px); } .hero-photo { flex-basis:58px; } }
 
 </style>
 
@@ -389,7 +390,7 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <div class="hero-grid">
 <div>
 <div class="hero-eyebrow"><span class="dot"></span> 岡山県でシステムエンジニアとして勤務中 · System Engineer in Okayama, Japan</div>
-<div class="hero-heading-row"><h1 class="hero-name">KRISHNARAJ<br/><span class="acc">RAMACHANDRAN</span></h1><div class="hcard photo-only"><div class="hc-av-wrap"><img alt="Krishnaraj" class="hc-av" src="./assets/krishna-photo.jpg"/></div></div></div>
+<div class="hero-heading-row"><h1 class="hero-name">KRISHNARAJ<br/><span class="acc">RAMACHANDRAN</span></h1><div class="hero-photo"><img alt="Portrait of Krishnaraj Ramachandran" src="./assets/krishna-photo.jpg"/></div></div>
 <p class="hero-role">System Engineer｜システムエンジニア 🇯🇵</p>
 <p class="hero-bio">STUDIO EXUでPythonを用いた業務システム開発に従事。日本語OCR・帳票データ抽出・画像処理・Web UIの開発に取り組んでいます。Web開発・クラウド技術の経験も活かし、使いやすいシステムを目指しています。</p>
 <p class="hero-jp">System Engineer at STUDIO EXU · Python / OCR / Web Development · Okayama, Japan</p>
@@ -446,7 +447,7 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <div class="inner">
 <div class="sec-label">制作物 · Work</div>
 <h2 class="sec-title">🚀 プロジェクト｜Projects</h2>
-<p class="sec-sub">公開可能なクラウド・Web制作プロジェクト。<br/><span style="font-size:11px">Public cloud and web development projects.</span></p>
+<p class="sec-sub">AWS・React・Java・PHP・WordPress/CMSを使ったクラウド・Web開発プロジェクト。<br/><span style="font-size:11px">Cloud, frontend, backend, and web projects across AWS, React, Java, PHP, and CMS.</span></p>
 <div class="proj-tabs">
 <button class="ptab active" onclick="fp('all',this)">全て All (20)</button>
 <button class="ptab" onclick="fp('aws',this)">☁️ AWS (2)</button>
@@ -548,20 +549,20 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 </div>
 </div>
 </div>
-<!-- WEB 1 --><div class="pcard" data-type="web"><div class="pcard-ph">🏫</div><div class="pcard-body"><div class="ptype web">Web · 教育 Education</div><div class="ptitle">Velammal Nexus</div><div class="pjp">CBSE学校向けWebサイト</div><div class="pdesc">CBSE学校向けWebサイト制作・継続保守。毎日のコンテンツ更新対応。<span class="en">School website · daily content · responsive WordPress.</span></div><div class="ptech"><span>WordPress</span><span>HTML/CSS/JS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="http://velammalnexus.com/alapakkam-cbse-home/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 2 --><div class="pcard" data-type="web"><div class="pcard-ph">🏛️</div><div class="pcard-body"><div class="ptype web">Web · 国際教育 Singapore</div><div class="ptitle">TEG Education Group</div><div class="pjp">シンガポール国際カレッジサイト</div><div class="pdesc">シンガポールの国際カレッジWebサイト。レスポンシブ・SEO最適化・継続保守。<span class="en">International college · responsive · SEO · Singapore.</span></div><div class="ptech"><span>HTML/CSS/JS</span><span>WordPress</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://www.teg.edu.sg/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 3 --><div class="pcard" data-type="web"><div class="pcard-ph">📚</div><div class="pcard-body"><div class="ptype web">Web · 教育 Education</div><div class="ptitle">Vidyaashram School</div><div class="pjp">学校向けポータルサイト</div><div class="pdesc">学校Webサイト制作。ギャラリー・入学・ニュースセクション実装。<span class="en">School portal · gallery, admissions, news · WordPress CMS.</span></div><div class="ptech"><span>WordPress</span><span>HTML/CSS</span><span>レスポンシブ</span></div><div class="plinks"><a class="plive" href="https://arrslvidyaashramschool.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 4 --><div class="pcard" data-type="web"><div class="pcard-ph">🛒</div><div class="pcard-body"><div class="ptype web">Web · ECサイト E-commerce</div><div class="ptitle">Naga Store</div><div class="pjp">ECサイト・オンラインショップ</div><div class="pdesc">フルECサイト開発。商品ページUI・WooCommerce・GoDaddyホスティング。<span class="en">Full e-commerce · WooCommerce · product UI · hosting.</span></div><div class="ptech"><span>WooCommerce</span><span>WordPress</span><span>PHP</span></div><div class="plinks"><a class="plive" href="https://nagastore.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 5 --><div class="pcard" data-type="web"><div class="pcard-ph">🌱</div><div class="pcard-body"><div class="ptype web">Web · NPO</div><div class="ptitle">Vruksham Foundation</div><div class="pjp">NPO・財団向けWebサイト</div><div class="pdesc">NPO財団サイト制作。ミッション・活動・寄付ページ・SEO設定。<span class="en">Non-profit · mission, programs, donation pages · SEO.</span></div><div class="ptech"><span>WordPress</span><span>HTML/CSS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://vrukshamfoundation.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 6 --><div class="pcard" data-type="web"><div class="pcard-ph">💎</div><div class="pcard-body"><div class="ptype web">Web · 小売 Retail</div><div class="ptitle">Annai Jewellers</div><div class="pjp">ジュエリーブランドサイト</div><div class="pdesc">ジュエリーブランドサイト。商品ショーケース・エレガントUIデザイン・SEO。<span class="en">Jewellery brand · showcase · elegant UI · SEO · Google listing.</span></div><div class="ptech"><span>WordPress</span><span>HTML/CSS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://www.annaijewellers.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 1 --><div class="pcard" data-type="web"><div class="pcard-ph">🏫</div><div class="pcard-body"><div class="ptype web">Web · 教育 Education</div><div class="ptitle">Velammal Nexus</div><div class="pjp">CBSE学校向けWebサイト</div><div class="pdesc">CBSE学校向けWebサイト制作・継続保守。毎日のコンテンツ更新対応。<span class="en">School website · daily content · responsive CMS.</span></div><div class="ptech"><span>CMS</span><span>HTML/CSS/JS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="http://velammalnexus.com/alapakkam-cbse-home/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 2 --><div class="pcard" data-type="web"><div class="pcard-ph">🏛️</div><div class="pcard-body"><div class="ptype web">Web · 国際教育 Singapore</div><div class="ptitle">TEG Education Group</div><div class="pjp">シンガポール国際カレッジサイト</div><div class="pdesc">シンガポールの国際カレッジWebサイト。レスポンシブ・SEO最適化・継続保守。<span class="en">International college · responsive · SEO · Singapore.</span></div><div class="ptech"><span>HTML/CSS/JS</span><span>CMS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://www.teg.edu.sg/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 3 --><div class="pcard" data-type="web"><div class="pcard-ph">📚</div><div class="pcard-body"><div class="ptype web">Web · 教育 Education</div><div class="ptitle">Vidyaashram School</div><div class="pjp">学校向けポータルサイト</div><div class="pdesc">学校Webサイト制作。ギャラリー・入学・ニュースセクション実装。<span class="en">School portal · gallery, admissions, news · CMS.</span></div><div class="ptech"><span>CMS</span><span>HTML/CSS</span><span>レスポンシブ</span></div><div class="plinks"><a class="plive" href="https://arrslvidyaashramschool.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 4 --><div class="pcard" data-type="web"><div class="pcard-ph">🛒</div><div class="pcard-body"><div class="ptype web">Web · ECサイト E-commerce</div><div class="ptitle">Naga Store</div><div class="pjp">ECサイト・オンラインショップ</div><div class="pdesc">フルECサイト開発。商品ページUI・WooCommerce・GoDaddyホスティング。<span class="en">Full e-commerce · WooCommerce · product UI · hosting.</span></div><div class="ptech"><span>WooCommerce</span><span>CMS</span><span>PHP</span></div><div class="plinks"><a class="plive" href="https://nagastore.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 5 --><div class="pcard" data-type="web"><div class="pcard-ph">🌱</div><div class="pcard-body"><div class="ptype web">Web · NPO</div><div class="ptitle">Vruksham Foundation</div><div class="pjp">NPO・財団向けWebサイト</div><div class="pdesc">NPO財団サイト制作。ミッション・活動・寄付ページ・SEO設定。<span class="en">Non-profit · mission, programs, donation pages · SEO.</span></div><div class="ptech"><span>CMS</span><span>HTML/CSS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://vrukshamfoundation.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 6 --><div class="pcard" data-type="web"><div class="pcard-ph">💎</div><div class="pcard-body"><div class="ptype web">Web · 小売 Retail</div><div class="ptitle">Annai Jewellers</div><div class="pjp">ジュエリーブランドサイト</div><div class="pdesc">ジュエリーブランドサイト。商品ショーケース・エレガントUIデザイン・SEO。<span class="en">Jewellery brand · showcase · elegant UI · SEO · Google listing.</span></div><div class="ptech"><span>CMS</span><span>HTML/CSS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://www.annaijewellers.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
 <!-- WEB 7 --><div class="pcard" data-type="web"><div class="pcard-ph">🖨️</div><div class="pcard-body"><div class="ptype web">Web · テクノロジー UAE</div><div class="ptitle">Mark Technology UAE</div><div class="pjp">UAEプリンター修理会社サイト</div><div class="pdesc">Google Bloggerで構築（ホスティング費用ゼロ）。UAE市場向けSEO・Google広告運用。<span class="en">Google Blogger · zero hosting cost · SEO · Google Ads UAE.</span></div><div class="ptech"><span>Google Blogger</span><span>SEO</span><span>Google Ads</span></div><div class="plinks"><a class="plive" href="https://www.marktechnology.ae/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 8 --><div class="pcard" data-type="web"><div class="pcard-ph">🏥</div><div class="pcard-body"><div class="ptype web">Web · 医療 Healthcare</div><div class="ptitle">Lotus Fetal Medicine Centre</div><div class="pjp">医療機関向けWebサイト</div><div class="pdesc">クリニックWebサイト。医師プロフィール・サービス・予約情報。レスポンシブ・AWSホスティング。<span class="en">Medical clinic · doctor profiles, services · AWS hosting.</span></div><div class="ptech"><span>WordPress</span><span>AWS</span><span>レスポンシブ</span></div><div class="plinks"><a class="plive" href="https://lotusfetalmedicinecentre.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 9 --><div class="pcard" data-type="web"><div class="pcard-ph">🏨</div><div class="pcard-body"><div class="ptype web">Web · ホスピタリティ</div><div class="ptitle">Minerva Hotels</div><div class="pjp">ホテルチェーンサイト</div><div class="pdesc">ホテルチェーンWebサイト。客室・設備・予約UI・PHPバックエンド・SEO最適化。<span class="en">Hotel chain · room listings, booking UI · PHP backend · SEO.</span></div><div class="ptech"><span>PHP</span><span>WordPress</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://minervahotels.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 10 --><div class="pcard" data-type="web"><div class="pcard-ph">🥗</div><div class="pcard-body"><div class="ptype web">Web · レストラン</div><div class="ptitle">Aksshayam</div><div class="pjp">ベジレストラン・スイーツサイト</div><div class="pdesc">ベジレストラン・スイーツショップWebサイト。メニュー・商品紹介ページ。<span class="en">Veg restaurant &amp; sweets · menu, product showcase · WordPress.</span></div><div class="ptech"><span>WordPress</span><span>HTML/CSS</span><span>GoDaddy</span></div><div class="plinks"><a class="plive" href="https://www.aksshayam.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 11 --><div class="pcard" data-type="web"><div class="pcard-ph">🍛</div><div class="pcard-body"><div class="ptype web">Web · レストラン</div><div class="ptitle">Thalappakatti</div><div class="pjp">インド有名ビリヤニレストラン</div><div class="pdesc">有名ビリヤニレストランサイト。メニュー・店舗・オンライン注文UI・SEO最適化。<span class="en">Famous biryani restaurant · menu, locations, order UI · SEO.</span></div><div class="ptech"><span>WordPress</span><span>HTML/CSS/JS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://thalappakatti.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 12 --><div class="pcard" data-type="web"><div class="pcard-ph">🪑</div><div class="pcard-body"><div class="ptype web">Web · 家具 Furniture</div><div class="ptitle">Selvi Furniture</div><div class="pjp">家具販売サイト</div><div class="pdesc">家具小売サイト。商品カタログ・ギャラリーレイアウト・WooCommerce実装。<span class="en">Furniture retail · product catalog · WooCommerce.</span></div><div class="ptech"><span>WooCommerce</span><span>WordPress</span><span>PHP</span></div><div class="plinks"><a class="plive" href="https://selvifurniture.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 13 --><div class="pcard" data-type="web"><div class="pcard-ph">🌿</div><div class="pcard-body"><div class="ptype web">Web · 自然食品</div><div class="ptitle">Ammani Natural Goods</div><div class="pjp">天然オイル・自然食品ECサイト</div><div class="pdesc">天然商品・オイルのECサイト。WooCommerce・オーガニックSEO。<span class="en">Natural goods EC · WooCommerce · organic keyword SEO.</span></div><div class="ptech"><span>WooCommerce</span><span>WordPress</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://ammani.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
-<!-- WEB 14 --><div class="pcard" data-type="web"><div class="pcard-ph">🛍️</div><div class="pcard-body"><div class="ptype web">Web · 総合EC</div><div class="ptitle">Mallika Online</div><div class="pjp">家具・スマホ・家電ECサイト</div><div class="pdesc">家具・スマホ・家電の総合ECサイト。カテゴリ別商品カタログ・WooCommerce・SEO設定。<span class="en">Multi-category EC · furniture, mobiles, electronics · WooCommerce.</span></div><div class="ptech"><span>WooCommerce</span><span>WordPress</span><span>PHP</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://www.mallikaonline.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 8 --><div class="pcard" data-type="web"><div class="pcard-ph">🏥</div><div class="pcard-body"><div class="ptype web">Web · 医療 Healthcare</div><div class="ptitle">Lotus Fetal Medicine Centre</div><div class="pjp">医療機関向けWebサイト</div><div class="pdesc">クリニックWebサイト。医師プロフィール・サービス・予約情報。レスポンシブ・AWSホスティング。<span class="en">Medical clinic · doctor profiles, services · AWS hosting.</span></div><div class="ptech"><span>CMS</span><span>AWS</span><span>レスポンシブ</span></div><div class="plinks"><a class="plive" href="https://lotusfetalmedicinecentre.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 9 --><div class="pcard" data-type="web"><div class="pcard-ph">🏨</div><div class="pcard-body"><div class="ptype web">Web · ホスピタリティ</div><div class="ptitle">Minerva Hotels</div><div class="pjp">ホテルチェーンサイト</div><div class="pdesc">ホテルチェーンWebサイト。客室・設備・予約UI・PHPバックエンド・SEO最適化。<span class="en">Hotel chain · room listings, booking UI · PHP backend · SEO.</span></div><div class="ptech"><span>PHP</span><span>CMS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://minervahotels.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 10 --><div class="pcard" data-type="web"><div class="pcard-ph">🥗</div><div class="pcard-body"><div class="ptype web">Web · レストラン</div><div class="ptitle">Aksshayam</div><div class="pjp">ベジレストラン・スイーツサイト</div><div class="pdesc">ベジレストラン・スイーツショップWebサイト。メニュー・商品紹介ページ。<span class="en">Veg restaurant &amp; sweets · menu, product showcase · CMS.</span></div><div class="ptech"><span>CMS</span><span>HTML/CSS</span><span>GoDaddy</span></div><div class="plinks"><a class="plive" href="https://www.aksshayam.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 11 --><div class="pcard" data-type="web"><div class="pcard-ph">🍛</div><div class="pcard-body"><div class="ptype web">Web · レストラン</div><div class="ptitle">Thalappakatti</div><div class="pjp">インド有名ビリヤニレストラン</div><div class="pdesc">有名ビリヤニレストランサイト。メニュー・店舗・オンライン注文UI・SEO最適化。<span class="en">Famous biryani restaurant · menu, locations, order UI · SEO.</span></div><div class="ptech"><span>CMS</span><span>HTML/CSS/JS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://thalappakatti.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 12 --><div class="pcard" data-type="web"><div class="pcard-ph">🪑</div><div class="pcard-body"><div class="ptype web">Web · 家具 Furniture</div><div class="ptitle">Selvi Furniture</div><div class="pjp">家具販売サイト</div><div class="pdesc">家具小売サイト。商品カタログ・ギャラリーレイアウト・WooCommerce実装。<span class="en">Furniture retail · product catalog · WooCommerce.</span></div><div class="ptech"><span>WooCommerce</span><span>CMS</span><span>PHP</span></div><div class="plinks"><a class="plive" href="https://selvifurniture.com/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 13 --><div class="pcard" data-type="web"><div class="pcard-ph">🌿</div><div class="pcard-body"><div class="ptype web">Web · 自然食品</div><div class="ptitle">Ammani Natural Goods</div><div class="pjp">天然オイル・自然食品ECサイト</div><div class="pdesc">天然商品・オイルのECサイト。WooCommerce・オーガニックSEO。<span class="en">Natural goods EC · WooCommerce · organic keyword SEO.</span></div><div class="ptech"><span>WooCommerce</span><span>CMS</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://ammani.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
+<!-- WEB 14 --><div class="pcard" data-type="web"><div class="pcard-ph">🛍️</div><div class="pcard-body"><div class="ptype web">Web · 総合EC</div><div class="ptitle">Mallika Online</div><div class="pjp">家具・スマホ・家電ECサイト</div><div class="pdesc">家具・スマホ・家電の総合ECサイト。カテゴリ別商品カタログ・WooCommerce・SEO設定。<span class="en">Multi-category EC · furniture, mobiles, electronics · WooCommerce.</span></div><div class="ptech"><span>WooCommerce</span><span>CMS</span><span>PHP</span><span>SEO</span></div><div class="plinks"><a class="plive" href="https://www.mallikaonline.in/" rel="noopener noreferrer" style="width:100%;flex:unset" target="_blank">🌐 Visit Site</a></div></div></div>
 </div>
 </div>
 </section>
@@ -571,14 +572,13 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <div class="inner">
 <div class="sec-label">技術スキル · What I Work With</div>
 <h2 class="sec-title">🛠️ スキル｜Skills</h2>
-<p class="sec-sub">Python・OCR・画像処理・クラウド・バックエンド・Web開発の技術スタック。<br/><span style="font-size:11px">Python, document processing, cloud, backend, and web technologies.</span></p>
 <div class="skills-list">
-<p class="skill-line"><span class="skill-label">📄 OCR / Document AI: OCR &amp; Image Processing</span> — Python, PaddleOCR, OpenCV, Azure Document Intelligence, Flask, Django, PostgreSQL, PyMuPDF, REST API</p>
-<p class="skill-line"><span class="skill-label">☁️ AWS: Amazon Web Services</span> — EC2, S3, Lambda, DynamoDB, API Gateway, RDS, VPC, IAM, CloudWatch, SNS/SQS, CloudFront, Route 53</p>
-<p class="skill-line"><span class="skill-label">🔵 Azure: Microsoft Azure</span> — Azure Functions, Table Storage, Blob Storage, Service Bus, App Insights, Static Web Apps</p>
-<p class="skill-line"><span class="skill-label">☕ Backend: Java &amp; Spring Boot</span> — Java 17, Spring Boot 3, JPA / Hibernate, REST API, Thymeleaf, H2 / MySQL, Maven</p>
-<p class="skill-line"><span class="skill-label">🌐 Web: Backend &amp; CMS｜Web開発</span> — HTML5, CSS3, JavaScript, PHP, WordPress, React, レスポンシブ, SEO, Google Ads</p>
-<p class="skill-line"><span class="skill-label">🛠 Tools: Tools &amp; DevOps</span> — Linux / SSH, Git · GitHub, Terraform, Apache, Bash, VS Code</p>
+<p class="skill-line"><span class="skill-label">📄 OCR / Document AI: OCR &amp; Image Processing</span><span class="skill-items">Python, PaddleOCR, OpenCV, Azure Document Intelligence, Flask, Django, PostgreSQL, PyMuPDF, REST API</span></p>
+<p class="skill-line"><span class="skill-label">☁️ AWS: Amazon Web Services</span><span class="skill-items">EC2, S3, Lambda, DynamoDB, API Gateway, RDS, VPC, IAM, CloudWatch, SNS/SQS, CloudFront, Route 53</span></p>
+<p class="skill-line"><span class="skill-label">🔵 Azure: Microsoft Azure</span><span class="skill-items">Azure Functions, Table Storage, Blob Storage, Service Bus, App Insights, Static Web Apps</span></p>
+<p class="skill-line"><span class="skill-label">☕ Backend: Java &amp; Spring Boot</span><span class="skill-items">Java 17, Spring Boot 3, JPA / Hibernate, REST API, Thymeleaf, H2 / MySQL, Maven</span></p>
+<p class="skill-line"><span class="skill-label">🌐 Web: Backend &amp; CMS｜Web開発</span><span class="skill-items">HTML5, CSS3, JavaScript, PHP, WordPress, React, レスポンシブ, SEO, Google Ads</span></p>
+<p class="skill-line"><span class="skill-label">🛠 Tools: Tools &amp; DevOps</span><span class="skill-items">Linux / SSH, Git · GitHub, Terraform, Apache, Bash, VS Code</span></p>
 </div>
 </div>
 </section>
@@ -588,7 +588,6 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <div class="inner">
 <div class="sec-label">資格・認定 · Certifications</div>
 <h2 class="sec-title">🏅 資格｜Certificates</h2>
-<p class="sec-sub">AWS資格2つ・Terraform資格1つ・日本語資格2つ取得済み。<br/><span style="font-size:11px">2 AWS certifications · 1 Terraform certification · 2 Japanese-language tests.</span></p>
 <div class="cert-grid">
 <div class="ccard aws-b"><div class="cicon"><svg class="cert-logo aws-logo" viewBox="0 0 70 40" role="img" aria-label="AWS logo" xmlns="http://www.w3.org/2000/svg"><text x="8" y="25" fill="#232F3E" font-family="Arial,sans-serif" font-size="23" font-weight="700">aws</text><path d="M11 30c13 8 34 8 48-1" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="m55 27 5 2-2 4" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="cname">AWS Solutions Architect</div><div class="csub">Associate · SAA-C03 · 2026年取得</div></div></div>
 <div class="ccard aws-b"><div class="cicon"><svg class="cert-logo aws-logo" viewBox="0 0 70 40" role="img" aria-label="AWS logo" xmlns="http://www.w3.org/2000/svg"><text x="8" y="25" fill="#232F3E" font-family="Arial,sans-serif" font-size="23" font-weight="700">aws</text><path d="M11 30c13 8 34 8 48-1" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="m55 27 5 2-2 4" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="cname">AWS Cloud Practitioner</div><div class="csub">Foundational · CCP · 2025年取得</div></div></div>
@@ -613,6 +612,7 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 </section>
 
 </div>
+
 
 </div>
 <!-- CONTACT -->
