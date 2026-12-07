@@ -1,20 +1,3 @@
-
-
-Outputs
-
-Sources
-
-Pasted text.txt
-
-image(9).webp
-
-Pasted text(1).txt
-
-image(20261207-013403).webp
-
-image(20261207-014114).webp
-
-image(20261207-015541).webp
 <!DOCTYPE html>
 
 <html lang="en">
@@ -206,9 +189,9 @@ footer { border-top:1px solid var(--border); padding:14px 4%; text-align:center;
 
 /* ─── WARM BILINGUAL EDITORIAL REDESIGN ─── */
 :root {
-  --navy:#fbf9f5; --navy2:#f5f1eb; --blue:#486b84; --accent:#b4432d;
-  --text:#292622; --muted:#6f6962; --card:#fffdfa; --border:rgba(65,52,40,.16);
-  --fd:Arial,"Yu Gothic UI",Meiryo,sans-serif; --fb:Arial,"Yu Gothic UI",Meiryo,sans-serif; --max:1120px;
+--navy:#fbf9f5; --navy2:#f5f1eb; --blue:#486b84; --accent:#b4432d;
+--text:#292622; --muted:#6f6962; --card:#fffdfa; --border:rgba(65,52,40,.16);
+--fd:Arial,"Yu Gothic UI",Meiryo,sans-serif; --fb:Arial,"Yu Gothic UI",Meiryo,sans-serif; --max:1120px;
 }
 html { scroll-padding-top:70px; }
 body { background:#fbf9f5; color:var(--text); font-family:var(--fb); }
@@ -306,20 +289,19 @@ section { padding:54px 5% 48px; scroll-margin-top:64px; }
 .ctlink.p { background:var(--accent); color:#fff; border-color:var(--accent); }
 footer { background:#fbf9f5; border-top:1px solid var(--border); color:#746d66; }
 @media(max-width:768px){
-  nav { height:58px; }
-  .hero-grid { grid-template-columns:1fr; }
-  .hero-bg { background-image:linear-gradient(90deg,rgba(251,249,245,.94),rgba(251,249,245,.72)),url("./assets/fuji-sakura-bg.webp"); background-position:center,right center; }
-  .proj-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .language-list { grid-template-columns:1fr; }
-  .hcard { max-width:380px; display:block; }
-  .credentials-row { grid-template-columns:1fr; gap:0; }
-  .credentials-row > section + section { border-top:1px solid var(--border); }
-  .skills-row,.cert-grid { grid-template-columns:1fr; }
-  .nav-links { display:none; }
+nav { height:58px; }
+.hero-grid { grid-template-columns:1fr; }
+.hero-bg { background-image:linear-gradient(90deg,rgba(251,249,245,.94),rgba(251,249,245,.72)),url("./assets/fuji-sakura-bg.webp"); background-position:center,right center; }
+.proj-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.language-list { grid-template-columns:1fr; }
+.hcard { max-width:380px; display:block; }
+.credentials-row { grid-template-columns:1fr; gap:0; }
+.credentials-row > section + section { border-top:1px solid var(--border); }
+.skills-row,.cert-grid { grid-template-columns:1fr; }
+.nav-links { display:none; }
 }
 @media(max-width:540px){ .proj-grid { grid-template-columns:1fr; } }
 @media(max-width:480px){ section { padding:40px 6% 36px; } .hero-stats { gap:12px; } }
-
 
 /* Keep only Krishna's photo in the hero */
 .hcard.photo-only { background:transparent; border:0; border-radius:0; padding:0; overflow:visible; box-shadow:none; }
@@ -328,21 +310,19 @@ footer { background:#fbf9f5; border-top:1px solid var(--border); color:#746d66; 
 .hcard.photo-only .hc-av-wrap::before,.hcard.photo-only .hc-av-wrap::after { display:none; }
 .hcard.photo-only .hc-av { width:100%; height:100%; border:0; border-radius:50%; object-fit:cover; object-position:top center; }
 
-
 /* Final refinements: standard fonts, small photo beside the name, compact languages */
 :root { --fd:Arial,"Yu Gothic UI",Meiryo,sans-serif; --fb:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 body { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .hero-grid { grid-template-columns:1fr; }
-.hero-heading-row { display:flex; align-items:center; gap:6px; max-width:920px; margin:0; }
-.hero-heading-row .hero-name { flex:1; min-width:0; margin:0; line-height:.98; font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
+.hero-heading-row { display:flex; align-items:center; justify-content:flex-start; gap:6px; width:max-content; max-width:100%; margin:0; }
+.hero-heading-row .hero-name { flex:0 1 auto; width:max-content; min-width:0; max-width:100%; margin:0; line-height:.98; font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .hcard.photo-only { display:block; flex:0 0 auto; width:auto; max-width:none; background:transparent; border:0; border-radius:0; padding:0; overflow:visible; box-shadow:none; }
-.hcard.photo-only .hc-av-wrap { width:84px; height:84px; margin:0; padding:5px; border-radius:50%; background:#fffdfa; border:1px solid var(--border); box-shadow:0 6px 18px rgba(53,43,32,.10); }
+.hcard.photo-only .hc-av-wrap { width:78px; height:78px; margin:0; padding:5px; border-radius:50%; background:#fffdfa; border:1px solid var(--border); box-shadow:0 6px 18px rgba(53,43,32,.10); }
 .hcard.photo-only .hc-av-wrap::before,.hcard.photo-only .hc-av-wrap::after { display:none; }
 .hcard.photo-only .hc-av { width:100%; height:100%; border:0; border-radius:50%; object-fit:cover; object-position:top center; }
 .nav-links a small { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
-@media(max-width:768px){ .hero-heading-row { gap:5px; } .hcard.photo-only .hc-av-wrap { width:72px; height:72px; } }
-@media(max-width:520px){ .hero-heading-row { align-items:center; gap:4px; } .hero-heading-row .hero-name { font-size:clamp(22px,7.2vw,30px); } .hcard.photo-only .hc-av-wrap { width:62px; height:62px; padding:2px; } }
-
+@media(max-width:768px){ .hero-heading-row { gap:5px; } .hcard.photo-only .hc-av-wrap { width:68px; height:68px; } }
+@media(max-width:520px){ .hero-heading-row { align-items:center; gap:4px; width:100%; } .hero-heading-row .hero-name { font-size:clamp(22px,7.2vw,30px); max-width:calc(100% - 68px); } .hcard.photo-only .hc-av-wrap { width:60px; height:60px; padding:2px; } }
 
 /* Skills as readable comma-separated text; all English uses the same standard font. */
 body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
@@ -353,7 +333,6 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .ccard.tf-b { border-left:3px solid #7B42BC; }
 .language-card { margin-top:0; }
 @media(max-width:768px){ .hero-eyebrow { margin-bottom:0; } }
-
 
 /* Simple category lines and credential lists */
 .skills-row { display:block; }
@@ -373,6 +352,17 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 .language-row { display:flex; justify-content:space-between; gap:18px; padding:13px 0; border-bottom:1px solid var(--border); color:var(--muted); }
 .language-row strong { color:var(--text); font-weight:700; }
 @media(max-width:520px){ .language-row { flex-direction:column; gap:3px; } .cicon { width:44px; min-width:44px; } }
+
+/* Final layout and offline-safe certification marks */
+.credentials-right { min-width:0; display:flex; flex-direction:column; }
+.credentials-right #languages { background:transparent; border-top:1px solid var(--border); padding:30px 5% 40px; }
+.credentials-right #languages .inner { max-width:none; }
+.hero-heading-row { gap:6px; width:max-content; max-width:100%; justify-content:flex-start; }
+.hero-heading-row .hero-name { flex:0 1 auto; width:max-content; max-width:100%; }
+.hcard.photo-only { position:static; }
+.cert-logo.aws-logo { width:44px; height:32px; }
+.cert-logo.terraform-logo { width:34px; height:34px; object-fit:contain; }
+@media(max-width:520px){ .hero-heading-row { width:100%; gap:4px; } .hero-heading-row .hero-name { max-width:calc(100% - 64px); } }
 
 </style>
 
@@ -400,7 +390,7 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <div>
 <div class="hero-eyebrow"><span class="dot"></span> 岡山県でシステムエンジニアとして勤務中 · System Engineer in Okayama, Japan</div>
 <div class="hero-heading-row"><h1 class="hero-name">KRISHNARAJ<br/><span class="acc">RAMACHANDRAN</span></h1><div class="hcard photo-only"><div class="hc-av-wrap"><img alt="Krishnaraj" class="hc-av" src="./assets/krishna-photo.jpg"/></div></div></div>
-<p class="hero-role">System Engineer｜システムエンジニア</p>
+<p class="hero-role">System Engineer｜システムエンジニア 🇯🇵</p>
 <p class="hero-bio">STUDIO EXUでPythonを用いた業務システム開発に従事。日本語OCR・帳票データ抽出・画像処理・Web UIの開発に取り組んでいます。Web開発・クラウド技術の経験も活かし、使いやすいシステムを目指しています。</p>
 <p class="hero-jp">System Engineer at STUDIO EXU · Python / OCR / Web Development · Okayama, Japan</p>
 <div class="hero-btns">
@@ -409,7 +399,7 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <a class="btn btn-o" href="https://www.linkedin.com/in/krishfemto" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
 </div>
 <div class="hero-stats">
-<div><div class="stat-n">3</div><div class="stat-l">クラウド資格<br/>Cloud Certifications</div></div>
+<div><div class="stat-n">3</div><div class="stat-l">IT Certifications</div></div>
 <div><div class="stat-n">5+</div><div class="stat-l">年の経験 Yrs Exp</div></div>
 <div><div class="stat-n">65+</div><div class="stat-l">Web制作 Projects</div></div>
 <div><div class="stat-n">6</div><div class="stat-l">クラウドPJ Cloud</div></div>
@@ -422,13 +412,13 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <section id="experience">
 <div class="inner">
 <div class="sec-label">職歴・学歴 · Career &amp; Education</div>
-<h2 class="sec-title">経歴｜Experience</h2>
+<h2 class="sec-title">🧑‍💻 経歴｜Experience</h2>
 <p class="sec-sub">日本でのシステム開発と、これまでのWeb・クラウド開発経験。<br/><span style="font-size:11px">System development in Japan, backed by web and cloud development experience.</span></p>
-<div class="tline"><div class="tl-item"><div class="tl-dot"></div><div class="tl-meta"><span class="tl-period">2026年10月 – 現在</span><span>岡山県 · Japan</span></div><div class="tl-title">System Engineer｜システムエンジニア</div><div class="tl-co">STUDIO EXU · システム開発課</div><div class="tl-desc">Pythonを用いた画像ファイリング・日本語OCR関連システムの開発、帳票情報抽出、画像前処理、結果確認画面の改善、動作検証に従事。<span class="jp">Developing Python-based document processing and Japanese OCR workflows, image preprocessing, extraction review UI, and system testing.</span></div><div class="tl-stack"><span class="tl-tag">Python</span><span class="tl-tag">Flask / Django</span><span class="tl-tag">PostgreSQL</span><span class="tl-tag">OCR</span><span class="tl-tag">OpenCV</span><span class="tl-tag">Azure Document Intelligence</span></div></div>
+<div class="tline"><div class="tl-item"><div class="tl-dot"></div><div class="tl-meta"><span class="tl-period">2026年10月 – 現在</span><span>岡山県 · Japan</span></div><div class="tl-title">System Engineer｜システムエンジニア 🇯🇵</div><div class="tl-co">STUDIO EXU · システム開発課</div><div class="tl-desc">Pythonを用いた画像ファイリング・日本語OCR関連システムの開発、帳票情報抽出、画像前処理、結果確認画面の改善、動作検証に従事。<span class="jp">Developing Python-based document processing and Japanese OCR workflows, image preprocessing, extraction review UI, and system testing.</span></div><div class="tl-stack"><span class="tl-tag">Python</span><span class="tl-tag">Flask / Django</span><span class="tl-tag">PostgreSQL</span><span class="tl-tag">OCR</span><span class="tl-tag">OpenCV</span><span class="tl-tag">Azure Document Intelligence</span></div></div>
 <div class="tl-item">
 <div class="tl-dot"></div>
 <div class="tl-meta"><span class="tl-period">2025 – 2026</span><span>山梨県 甲府市</span></div>
-<div class="tl-title">日本語学習・クラウド技術研修</div>
+<div class="tl-title">日本語学習・クラウド技術研修 🇯🇵</div>
 <div class="tl-co">山梨県 甲府市 · Japanese language study</div>
 <div class="tl-desc">日本語学習と並行してAWS認定資格の取得、クラウド・Web開発プロジェクトに取り組みました。<span class="jp">Studied Japanese and built cloud/web projects while pursuing AWS certifications.</span></div>
 <div class="tl-stack"><span class="tl-tag">AWS SAA-C03</span><span class="tl-tag">NAT-TEST Q3</span><span class="tl-tag">JLPT N4</span><span class="tl-tag">日本語N3</span></div>
@@ -455,7 +445,7 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <section id="projects">
 <div class="inner">
 <div class="sec-label">制作物 · Work</div>
-<h2 class="sec-title">プロジェクト｜Projects</h2>
+<h2 class="sec-title">🚀 プロジェクト｜Projects</h2>
 <p class="sec-sub">公開可能なクラウド・Web制作プロジェクト。<br/><span style="font-size:11px">Public cloud and web development projects.</span></p>
 <div class="proj-tabs">
 <button class="ptab active" onclick="fp('all',this)">全て All (20)</button>
@@ -580,41 +570,40 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 <section id="skills">
 <div class="inner">
 <div class="sec-label">技術スキル · What I Work With</div>
-<h2 class="sec-title">スキル｜Skills</h2>
+<h2 class="sec-title">🛠️ スキル｜Skills</h2>
 <p class="sec-sub">Python・OCR・画像処理・クラウド・バックエンド・Web開発の技術スタック。<br/><span style="font-size:11px">Python, document processing, cloud, backend, and web technologies.</span></p>
 <div class="skills-list">
 <p class="skill-line"><span class="skill-label">📄 OCR / Document AI: OCR &amp; Image Processing</span> — Python, PaddleOCR, OpenCV, Azure Document Intelligence, Flask, Django, PostgreSQL, PyMuPDF, REST API</p>
-<p class="skill-line"><span class="skill-label"><img class="brand-inline" src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="AWS logo"/> AWS: Amazon Web Services</span> — — EC2, S3, Lambda, DynamoDB, API Gateway, RDS, VPC, IAM, CloudWatch, SNS/SQS, CloudFront, Route 53</p>
+<p class="skill-line"><span class="skill-label">☁️ AWS: Amazon Web Services</span> — EC2, S3, Lambda, DynamoDB, API Gateway, RDS, VPC, IAM, CloudWatch, SNS/SQS, CloudFront, Route 53</p>
 <p class="skill-line"><span class="skill-label">🔵 Azure: Microsoft Azure</span> — Azure Functions, Table Storage, Blob Storage, Service Bus, App Insights, Static Web Apps</p>
 <p class="skill-line"><span class="skill-label">☕ Backend: Java &amp; Spring Boot</span> — Java 17, Spring Boot 3, JPA / Hibernate, REST API, Thymeleaf, H2 / MySQL, Maven</p>
 <p class="skill-line"><span class="skill-label">🌐 Web: Backend &amp; CMS｜Web開発</span> — HTML5, CSS3, JavaScript, PHP, WordPress, React, レスポンシブ, SEO, Google Ads</p>
-<p class="skill-line"><span class="skill-label">🛠 Tools: Tools &amp; DevOps</span> Linux / SSH, Git · GitHub, <img class="brand-inline" src="https://cdn.simpleicons.org/terraform/7B42BC" alt="Terraform logo"/> Terraform, Apache, Bash, VS Code</p>
+<p class="skill-line"><span class="skill-label">🛠 Tools: Tools &amp; DevOps</span> — Linux / SSH, Git · GitHub, Terraform, Apache, Bash, VS Code</p>
 </div>
 </div>
 </section>
+<div class="credentials-right">
 <!-- CERTIFICATES -->
 <section id="certificates">
 <div class="inner">
 <div class="sec-label">資格・認定 · Certifications</div>
-<h2 class="sec-title">資格｜Certificates</h2>
+<h2 class="sec-title">🏅 資格｜Certificates</h2>
 <p class="sec-sub">AWS資格2つ・Terraform資格1つ・日本語資格2つ取得済み。<br/><span style="font-size:11px">2 AWS certifications · 1 Terraform certification · 2 Japanese-language tests.</span></p>
 <div class="cert-grid">
-<div class="ccard aws-b"><div class="cicon"><img class="cert-logo aws-logo" src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="AWS logo"/></div><div><div class="cname">AWS Solutions Architect</div><div class="csub">Associate · SAA-C03 · 2026年取得</div></div></div>
-<div class="ccard aws-b"><div class="cicon"><img class="cert-logo aws-logo" src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="AWS logo"/></div><div><div class="cname">AWS Cloud Practitioner</div><div class="csub">Foundational · CCP · 2025年取得</div></div></div>
-<div class="ccard tf-b terraform-cert"><div class="cicon"><img class="cert-logo terraform-logo" src="https://cdn.simpleicons.org/terraform/7B42BC" alt="Terraform logo"/></div><div><div class="cname">HashiCorp Terraform Associate</div><div class="csub">Associate · Terraform · 取得済み</div></div></div>
+<div class="ccard aws-b"><div class="cicon"><svg class="cert-logo aws-logo" viewBox="0 0 70 40" role="img" aria-label="AWS logo" xmlns="http://www.w3.org/2000/svg"><text x="8" y="25" fill="#232F3E" font-family="Arial,sans-serif" font-size="23" font-weight="700">aws</text><path d="M11 30c13 8 34 8 48-1" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="m55 27 5 2-2 4" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="cname">AWS Solutions Architect</div><div class="csub">Associate · SAA-C03 · 2026年取得</div></div></div>
+<div class="ccard aws-b"><div class="cicon"><svg class="cert-logo aws-logo" viewBox="0 0 70 40" role="img" aria-label="AWS logo" xmlns="http://www.w3.org/2000/svg"><text x="8" y="25" fill="#232F3E" font-family="Arial,sans-serif" font-size="23" font-weight="700">aws</text><path d="M11 30c13 8 34 8 48-1" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="m55 27 5 2-2 4" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="cname">AWS Cloud Practitioner</div><div class="csub">Foundational · CCP · 2025年取得</div></div></div>
+<div class="ccard tf-b terraform-cert"><div class="cicon"><svg class="cert-logo terraform-logo" viewBox="0 0 32 32" role="img" aria-label="Terraform logo" xmlns="http://www.w3.org/2000/svg"><path d="M5 5h8v8H5zM19 5h8v8h-8zM12 19h8v8h-8z" fill="#7B42BC"/><path d="M13 9h6M9 13v4h7" fill="none" stroke="#7B42BC" stroke-width="2"/></svg></div><div><div class="cname">HashiCorp Terraform Associate</div><div class="csub">Associate · Terraform · 取得済み</div></div></div>
 <div class="ccard jp-b"><div class="cicon"><svg height="20" style="display:inline-block;vertical-align:middle;border-radius:3px" viewbox="0 0 28 20" width="28" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="20" width="28"></rect><circle cx="14" cy="10" fill="#BC002D" r="5.5"></circle></svg></div><div><div class="cname">NAT-TEST Q3 合格</div><div class="csub">N3相当 · 2026年5月合格</div></div></div>
 <div class="ccard jp-b"><div class="cicon"><svg height="20" style="display:inline-block;vertical-align:middle;border-radius:3px" viewbox="0 0 28 20" width="28" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="20" width="28"></rect><circle cx="14" cy="10" fill="#BC002D" r="5.5"></circle></svg></div><div><div class="cname">JLPT N4 合格</div><div class="csub">日本語能力試験 N4 · 取得済み</div></div></div>
 
 </div>
 </div>
 </section>
-
-</div>
 <!-- LANGUAGES -->
 <section id="languages">
 <div class="inner">
 <div class="sec-label">使用言語 · Languages</div>
-<h2 class="sec-title">言語｜Languages</h2>
+<h2 class="sec-title">🌐 言語｜Languages</h2>
 <div class="language-list">
 <div class="language-row"><strong>日本語 Japanese</strong><span>ビジネスレベル · Business level</span></div>
 <div class="language-row"><strong>英語 English</strong><span>ビジネスレベル · Business level</span></div>
@@ -622,11 +611,15 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 </div>
 </div>
 </section>
+
+</div>
+
+</div>
 <!-- CONTACT -->
 <section id="contact">
 <div class="inner">
 <div class="sec-label">お問い合わせ · Let's Connect</div>
-<h2 class="sec-title">連絡先｜Contact</h2>
+<h2 class="sec-title">✉️ 連絡先｜Contact</h2>
 <p class="sec-sub">システム開発・OCR・Web・クラウド技術に関する交流や情報交換を歓迎します。<br/><span style="font-size:11px">Open to professional connections and technical collaboration in Japan.</span></p>
 <div class="ctlinks">
 <a class="ctlink p" href="mailto:krishnarajfemto@gmail.com">✉️ メール · Email</a>
@@ -656,7 +649,3 @@ body,body * { font-family:Arial,"Yu Gothic UI",Meiryo,sans-serif; }
 </script>
 </body>
 </html>
-
-
-
-
