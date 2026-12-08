@@ -264,8 +264,31 @@
   .hero-intro-mobile .hero-jp { color: #d3e1ef; line-height: 1.65; margin: 0; }
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d1b2a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22none%22%20stroke%3D%22%2300d4aa%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M21%2018v28m0-14%2017-14M23%2030l16%2016%22%20fill%3D%22none%22%20stroke%3D%22%2300d4aa%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2244%22%20r%3D%223%22%20fill%3D%22%2300d4aa%22%2F%3E%3C%2Fsvg%3E"/>
+<style>
+#portfolio-loader {position:fixed;inset:0;z-index:10000;background:#0d1b2a;display:grid;place-items:center;opacity:1;transition:opacity .35s ease,visibility .35s;pointer-events:none;}
+#portfolio-loader.is-done {opacity:0;visibility:hidden;}
+.loader-content {display:flex;flex-direction:column;align-items:center;text-align:center;}
+.loader-mark {position:relative;width:80px;height:80px;display:grid;place-items:center;}
+.loader-mark svg {width:60px;height:60px;}
+.loader-ring {position:absolute;inset:0;border:2px solid #23434b;border-top-color:#00d4aa;border-radius:50%;animation:portfolioSpin 1s linear infinite;}
+.loader-name {margin-top:20px;color:#fff;font-weight:700;letter-spacing:4px;font-size:20px;}
+.loader-name span {color:#00d4aa;}
+.loader-role {font-size:10px;letter-spacing:3px;color:#94a3b8;margin-top:6px;}
+.loader-track {width:140px;height:2px;background:#23434b;overflow:hidden;margin-top:22px;}
+.loader-track::after {content:"";display:block;width:45%;height:100%;background:#00d4aa;animation:portfolioLoading 1s ease-in-out infinite;}
+@keyframes portfolioSpin {to {transform:rotate(360deg)}}
+@keyframes portfolioLoading {from {transform:translateX(-100%)} to {transform:translateX(325%)}}
+@media(prefers-reduced-motion:reduce){#portfolio-loader{display:none}.loader-ring,.loader-track::after{animation:none}}
+</style>
+<noscript><style>#portfolio-loader{display:none}</style></noscript>
 </head>
 <body>
+<div id="portfolio-loader" aria-hidden="true"><div class="loader-content"><div class="loader-mark"><div class="loader-ring"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d1b2a"/><circle cx="32" cy="32" r="27" fill="none" stroke="#00d4aa" stroke-width="3"/><path d="M21 18v28m0-14 17-14M23 30l16 16" fill="none" stroke="#00d4aa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="44" r="3" fill="#00d4aa"/></svg></div><div class="loader-name">KRISHNA<span>.</span></div><div class="loader-role">SYSTEM ENGINEER</div><div class="loader-track"></div></div></div>
+<script>
+(()=>{const loader=document.getElementById('portfolio-loader');let finished=false;function done(){if(finished)return;finished=true;loader.classList.add('is-done');setTimeout(()=>loader.remove(),400);}if(document.readyState==='complete')done();else window.addEventListener('load',done,{once:true});setTimeout(done,2500);})();
+</script>
+
 <!-- NAV -->
 <nav>
 <a class="nav-logo" href="#home">
