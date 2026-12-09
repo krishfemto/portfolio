@@ -527,21 +527,22 @@
 <div class="proj-tabs">
 <button class="ptab active" onclick="fp('all',this)">全て All (7)</button>
 <button class="ptab" onclick="fp('aws',this)">☁️ AWS (3)</button>
-<button class="ptab" onclick="fp('devops',this)">Terraform / DevOps (1)</button>
+<button class="ptab" onclick="fp('terraform',this)">Terraform (1)</button>
+<button class="ptab" onclick="fp('devops',this)">DevOps (1)</button>
 <button class="ptab" onclick="fp('azure',this)">🔵 Azure (2)</button>
 <button class="ptab" onclick="fp('java',this)">☕ Java (4)</button>
 </div>
 <div class="proj-grid">
 <!-- TERRAFORM / DEVOPS -->
-<div class="pcard" data-type="devops" data-also="aws">
+<div class="pcard" data-type="devops" data-also="aws terraform">
 <img alt="AWS appointment booking confirmation" class="pcard-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/2%20Booking%20confirmed.png"/>
 <div class="pcard-ph" style="display:none">☁️</div>
 <div class="pcard-body">
 <div class="ptype aws">Terraform · DevOps · AWS</div>
 <div class="ptitle">AWS Appointment Booking App <span class="lbadge">Live</span></div>
 <div class="pjp">AWS サーバーレス予約アプリ</div>
-<div class="pdesc">TerraformでAWS環境を構築し、GitHub ActionsとOIDCでデプロイを自動化。DynamoDBの条件付き書き込みで二重予約を防止。<span class="en">Serverless booking app with Terraform, GitHub Actions CI/CD, and DynamoDB conditional writes to prevent double bookings.</span></div>
-<div class="ptech"><span>Terraform</span><span>GitHub Actions</span><span>OIDC</span><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span></div>
+<div class="pdesc">TerraformでAWS環境を構築し、GitHub ActionsのCI/CDでデプロイを自動化。DynamoDBの条件付き書き込みで二重予約を防止。<span class="en">Serverless booking app with Terraform, GitHub Actions CI/CD, and DynamoDB conditional writes to prevent double bookings.</span></div>
+<div class="ptech"><span>Terraform</span><span>GitHub Actions</span><span>CI/CD</span><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span></div>
 <div class="plinks">
 <a class="plive" href="https://d1vaf2916iwo8y.cloudfront.net" rel="noopener noreferrer" target="_blank">🌐 Live Demo</a>
 <a class="pgh" href="https://github.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub" rel="noopener noreferrer" target="_blank">📁 GitHub</a>
@@ -736,7 +737,7 @@
     document.querySelectorAll(".ptab").forEach(t => t.classList.remove("active"));
     btn.classList.add("active");
     document.querySelectorAll(".pcard").forEach(c => {
-      const match = type === "all" || c.dataset.type === type || c.dataset.also === type;
+      const match = type === "all" || c.dataset.type === type || (c.dataset.also || "").split(" ").includes(type);
       c.classList.toggle("hidden", !match);
     });
   }
