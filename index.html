@@ -525,12 +525,12 @@
 <h2 class="sec-title">個人プロジェクト｜Personal Projects</h2>
 <p class="sec-sub">AWS・Azure・Javaを活用した個人開発プロジェクト。<br/><span style="font-size:11px">Personal cloud and application development projects using AWS, Azure, and Java.</span></p>
 <div class="proj-tabs">
-<button class="ptab active" onclick="fp('all',this)">全て All (7)</button>
-<button class="ptab" onclick="fp('aws',this)">☁️ AWS (3)</button>
+<button class="ptab active" onclick="fp('all',this)">All (7)</button>
+<button class="ptab" onclick="fp('aws',this)">AWS (3)</button>
 <button class="ptab" onclick="fp('terraform',this)">Terraform (1)</button>
-<button class="ptab" onclick="fp('devops',this)">DevOps (1)</button>
-<button class="ptab" onclick="fp('azure',this)">🔵 Azure (2)</button>
-<button class="ptab" onclick="fp('java',this)">☕ Java (4)</button>
+<button class="ptab" onclick="fp('devops',this)">DevOps (3)</button>
+<button class="ptab" onclick="fp('azure',this)">Azure (2)</button>
+<button class="ptab" onclick="fp('java',this)">Java (4)</button>
 </div>
 <div class="proj-grid">
 <!-- TERRAFORM / DEVOPS -->
@@ -550,7 +550,7 @@
 </div>
 </div>
 <!-- AWS 1 -->
-<div class="pcard" data-type="aws">
+<div class="pcard" data-type="aws" data-also="devops">
 <img alt="EC2" class="pcard-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="https://raw.githubusercontent.com/krishfemto/aws-ec2-web-server-project/main/2-website.png"/>
 <div class="pcard-ph" style="display:none">☁️</div>
 <div class="pcard-body">
@@ -582,7 +582,7 @@
 </div>
 </div>
 <!-- AZURE 1 — dual tagged azure+java -->
-<div class="pcard" data-also="java" data-type="azure">
+<div class="pcard" data-also="java devops" data-type="azure">
 <img alt="Azure Status" class="pcard-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="https://raw.githubusercontent.com/krishfemto/azure-status-monitor/main/1-live-status-page.png"/>
 <div class="pcard-ph" style="display:none">📊</div>
 <div class="pcard-body">
